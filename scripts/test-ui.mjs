@@ -29,10 +29,7 @@ search.value = '';
 search.dispatchEvent(new window.Event('input', { bubbles: true }));
 document.querySelector('[data-open="smol"]').click();
 await nextRoute();
-assert.equal(document.getElementById('article').hidden, true);
-document.querySelector('[data-reveal]').click();
-assert.equal(document.getElementById('article').hidden, false);
-assert.match(document.getElementById('article').textContent, /Smol/);
+assert.match(document.getElementById('article').textContent, /Actualizar los plugins/);
 
 document.getElementById('dock-terminal').click();
 assert.equal(document.getElementById('terminal-window').hidden, false);
@@ -40,7 +37,7 @@ const terminalInput = document.getElementById('terminal-input');
 terminalInput.value = 'cat smol.md';
 document.getElementById('terminal-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
 await nextRoute();
-assert.equal(document.getElementById('article').hidden, false);
+assert.match(document.getElementById('article').textContent, /Actualizar los plugins/);
 assert.match(document.getElementById('terminal-output').textContent, /Abriendo smol.md/);
 
 terminalInput.value = 'search lfi';

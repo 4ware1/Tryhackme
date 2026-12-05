@@ -11,7 +11,6 @@
   const prompt = document.getElementById('terminal-prompt');
   let query = '';
   let filter = 'all';
-  let revealOnNext = false;
   let cwd = 'home';
   const history = [];
   let historyIndex = 0;
@@ -45,7 +44,7 @@
   }
 
   function machineCard(machine) {
-    return `<button class="machine-card" type="button" data-open="${escapeHtml(machine.slug)}" aria-label="Abrir writeup de ${escapeHtml(machine.title)}">
+    return `<button class="machine-card" type="button" data-open="${escapeHtml(machine.slug)}" aria-label="Abrir ficha de ${escapeHtml(machine.title)}">
       <span class="card-top"><span class="card-icon" aria-hidden="true">⌁</span><span class="card-kind">${escapeHtml(machine.platform)} / ${escapeHtml(machine.language)}</span></span>
       <span class="card-title">${escapeHtml(machine.title)}</span>
       <span class="card-summary">${escapeHtml(machine.summary)}</span>
@@ -75,7 +74,7 @@
     setChrome('Archivos — /home/4ware1/writeups/tryhackme', '/home/4ware1/writeups/tryhackme', `${machines.length} elementos`, active);
     view.innerHTML = `<div class="view-inner">
       <div class="breadcrumbs"><span>home</span><span>/</span><span>writeups</span><span>/</span><strong>tryhackme</strong></div>
-      <div class="view-heading"><div><span class="section-kicker">DIRECTORIO ACTIVO</span><h2>Máquinas documentadas</h2><p>Recorré cada resolución, desde el reconocimiento hasta la escalada.</p></div><span class="folder-badge">${machines.length} archivos .md</span></div>
+      <div class="view-heading"><div><span class="section-kicker">DIRECTORIO ACTIVO</span><h2>Máquinas documentadas</h2><p>Explorá los hallazgos y aprendizajes de cada laboratorio.</p></div><span class="folder-badge">${machines.length} archivos .md</span></div>
       <div class="catalog-toolbar"><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="machine-search" type="search" placeholder="Buscar máquina, técnica o herramienta" value="${escapeHtml(query)}" aria-label="Buscar máquinas"></label><span class="result-count" id="result-count"></span></div>
       <div class="filters" aria-label="Filtrar por dificultad"><span>FILTRAR</span><button type="button" data-filter="all">Todas</button><button type="button" data-filter="Easy">Easy</button><button type="button" data-filter="Medium">Medium</button></div>
       <div class="machine-grid" id="machine-list"></div>
@@ -85,23 +84,23 @@
 
   function renderReader(machine) {
     setChrome(`${machine.title} — writeup.md`, `/home/4ware1/writeups/tryhackme/${machine.slug}.md`, '1 archivo', 'tryhackme');
-    const showArticle = revealOnNext;
-    revealOnNext = false;
     view.innerHTML = `<div class="reader-view">
       <div class="breadcrumbs"><button type="button" data-route="tryhackme">tryhackme</button><span>/</span><strong>${escapeHtml(machine.slug)}.md</strong></div>
       <div class="reader-head"><button class="back-button" type="button" data-route="tryhackme">← Volver a máquinas</button><span class="reader-platform">${escapeHtml(machine.platform)} · ${escapeHtml(machine.language)}</span></div>
-      <div class="reader-intro"><div class="reader-file-icon">.md</div><div><span class="section-kicker">WRITEUP / ${escapeHtml(machine.platform.toUpperCase())}</span><h2>${escapeHtml(machine.title)}</h2><p>${escapeHtml(machine.summary)}</p></div></div>
+      <div class="reader-intro"><div class="reader-file-icon">.md</div><div><span class="section-kicker">FICHA / ${escapeHtml(machine.platform.toUpperCase())}</span><h2>${escapeHtml(machine.title)}</h2><p>${escapeHtml(machine.summary)}</p></div></div>
       <div class="reader-meta">${machine.difficulty ? `<span><b>Dificultad</b>${escapeHtml(machine.difficulty)}</span>` : ''}<span><b>Técnicas</b>${machine.tags.map(escapeHtml).join(' · ')}</span><span><b>Idioma</b>${machine.language === 'EN' ? 'Inglés' : 'Español'}</span></div>
-      <div class="spoiler-gate" id="spoiler-gate" ${showArticle ? 'hidden' : ''}><div><span class="spoiler-symbol">!</span><strong>El writeup revela la solución completa.</strong><p>Si todavía estás resolviendo la máquina, seguí explorando antes de abrirlo.</p></div><button type="button" data-reveal>Leer writeup</button></div>
-      <article class="markdown-body" id="article" ${showArticle ? '' : 'hidden'}>${machine.html}</article>
-      <div class="reader-end"><a href="${escapeHtml(machine.sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver fuente en GitHub</a><button type="button" data-route="tryhackme">Todas las máquinas</button></div>
+      <article class="markdown-body" id="article" aria-label="Ficha técnica">
+        <h3>Qué revisaría en un sistema real</h3>
+        <p>${escapeHtml(machine.lesson)}</p>
+      </article>
+      <div class="reader-end"><button type="button" data-route="tryhackme">Todas las máquinas</button></div>
     </div>`;
     view.scrollTop = 0;
   }
 
   function renderAbout() {
     setChrome('Acerca de — 4ware1', '/home/4ware1/about.txt', '1 archivo', 'about');
-    view.innerHTML = `<div class="about-view"><div class="breadcrumbs"><span>home</span><span>/</span><strong>about.txt</strong></div><span class="section-kicker">IDENTIDAD / 4WARE1</span><h2>Hola, soy <em>4ware1.</em></h2><p class="about-lead">Este espacio reúne mis notas de laboratorios de seguridad ofensiva. Cada writeup documenta el recorrido por una máquina: enumeración, hallazgos, explotación y escalada de privilegios.</p><div class="about-grid"><div><span class="about-number">${machines.length}</span><span>writeups documentados<br>de TryHackMe</span></div><div><span class="about-number">02</span><span>formas de explorar:<br>archivos y terminal</span></div></div><div class="about-note"><span class="terminal-mark">›_</span><p>Probá la terminal con <code>help</code>, <code>ls</code>, <code>search lfi</code> o <code>cat smol.md</code>.</p></div><div class="about-actions"><button type="button" data-route="tryhackme">Explorar writeups</button><a href="https://github.com/4ware1" target="_blank" rel="noopener noreferrer">GitHub de 4ware1</a></div></div>`;
+    view.innerHTML = `<div class="about-view"><div class="breadcrumbs"><span>home</span><span>/</span><strong>about.txt</strong></div><span class="section-kicker">IDENTIDAD / 4WARE1</span><h2>Hola, soy <em>4ware1.</em></h2><p class="about-lead">Este espacio reúne mis notas de laboratorios de seguridad ofensiva. Cada ficha presenta el hallazgo principal y qué controles revisaría en un sistema real.</p><div class="about-grid"><div><span class="about-number">${machines.length}</span><span>writeups documentados<br>de TryHackMe</span></div><div><span class="about-number">02</span><span>formas de explorar:<br>archivos y terminal</span></div></div><div class="about-note"><span class="terminal-mark">›_</span><p>Probá la terminal con <code>help</code>, <code>ls</code>, <code>search lfi</code> o <code>cat smol.md</code>.</p></div><div class="about-actions"><button type="button" data-route="tryhackme">Explorar writeups</button><a href="https://github.com/4ware1" target="_blank" rel="noopener noreferrer">GitHub de 4ware1</a></div></div>`;
   }
 
   function renderHackTheBox() {
@@ -175,7 +174,7 @@
     const argument = parts.join(' ');
     if (!verb) return;
     if (verb === 'help') {
-      ['Comandos disponibles:', '  ls [ruta]          listar archivos', '  cd [ruta]          cambiar carpeta', '  pwd                mostrar ruta actual', '  cat <máquina>.md   abrir writeup', '  open <máquina>     abrir writeup', '  search <término>   buscar máquinas y técnicas', '  whoami             información del autor', '  clear              limpiar terminal'].forEach((line) => terminalLine(line));
+      ['Comandos disponibles:', '  ls [ruta]          listar archivos', '  cd [ruta]          cambiar carpeta', '  pwd                mostrar ruta actual', '  cat <máquina>.md   abrir ficha', '  open <máquina>     abrir ficha', '  search <término>   buscar máquinas y técnicas', '  whoami             información del autor', '  clear              limpiar terminal'].forEach((line) => terminalLine(line));
     } else if (verb === 'clear') {
       output.replaceChildren();
     } else if (verb === 'pwd') {
@@ -199,7 +198,7 @@
       else {
         const machine = findMachine(argument);
         if (!machine) terminalLine(`${verb}: no existe '${argument}'`, 'error');
-        else { revealOnNext = verb === 'cat'; navigate(`tryhackme/${machine.slug}`); terminalLine(`Abriendo ${machine.slug}.md…`, 'success'); }
+        else { navigate(`tryhackme/${machine.slug}`); terminalLine(`Abriendo ${machine.slug}.md…`, 'success'); }
       }
     } else if (verb === 'search') {
       if (!argument) terminalLine('search: indicá un término', 'error');
@@ -224,10 +223,6 @@
     const filterButton = event.target.closest('[data-filter]');
     if (filterButton) { filter = filterButton.dataset.filter; refreshMachineList(); }
     if (event.target.closest('[data-clear-search]')) { query = ''; filter = 'all'; renderFiles('tryhackme'); document.getElementById('machine-search').focus(); }
-    if (event.target.closest('[data-reveal]')) {
-      document.getElementById('spoiler-gate').hidden = true;
-      document.getElementById('article').hidden = false;
-    }
   });
 
   view.addEventListener('input', (event) => {
