@@ -1,18 +1,13 @@
 # 4ware OS
 
-Portfolio de **4ware1**. Laboratorios de ciberseguridad y aprendizajes de cada máquina.
-
 ```console
-4ware1@portfolio:~$ ls ~/writeups
-tryhackme/    13 máquinas
-hackthebox/   0 máquinas
+4ware1@portfolio:~/writeups$ ls
+tryhackme/  hackthebox/
 ```
 
 [`cd tryhackme`](#tryhackme) · [`cd hackthebox`](#hack-the-box) · [Índice de archivos](Machines/README.md)
 
 ## TryHackMe
-
-Hacé clic en un nombre de archivo para desplegar la ficha.
 
 <details open>
 <summary><code>smol.md</code> · Smol</summary>
@@ -211,7 +206,7 @@ Validar qué archivos puede leer la aplicación y revisar periódicamente los pe
 
 ## Hack The Box
 
-`~/writeups/hackthebox` está vacío por ahora.
+Todavía no hay writeups de Hack The Box.
 
 <details>
 <summary>Desarrollo local</summary>
